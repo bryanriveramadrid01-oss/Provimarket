@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Finalizar compra | ProviMarket</title>
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/carrito.css">
+    <link rel="stylesheet" href="./css/checkout.css">
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <span>🚚 Despacho a domicilio y retiro en sucursal</span>
+        <span>Prototipo académico</span>
+    </div>
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            <small>SUPERMERCADOS</small>
+            <strong>Provi<span>Market</span></strong>
+        </a>
+
+        <form class="search-bar" action="catalogo.html" method="get">
+            <input type="search" name="buscar"
+                placeholder="¿Qué estás buscando?"
+                aria-label="Buscar productos" required>
+
+            <button type="submit">🔍</button>
+        </form>
+
+        <div class="header-actions">
+            <a href="recompensas.html">🎁 Mis puntos</a>
+
+            <a href="carrito.html" class="cart-icon">
+                🛒 Mi carrito <b id="cartCount">0</b>
+            </a>
+        </div>
+
+    </header>
+
+    <nav class="navigation">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="catalogo.html?ofertas=1">Promociones</a>
+        <a href="recompensas.html">Recompensas</a>
+        <a href="legal.html">Información legal</a>
+    </nav>
+
+    <main class="page-container">
+
+        <section class="checkout-progress">
+
+            <div class="progress-step completed">
+                <span>✓</span>
+                <strong>Mi carrito</strong>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step active">
+                <span>2</span>
+                <strong>Entrega y pago</strong>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step">
+                <span>3</span>
+                <strong>Confirmación</strong>
+            </div>
+
+        </section>
+
+        <div class="checkout-heading">
+            <h1>Finaliza tu compra</h1>
+            <p>Completa los datos para confirmar tu pedido.</p>
+        </div>
+
+        <form id="checkoutForm" class="checkout-layout">
+
+            <div class="checkout-main">
+
+                <!-- DATOS DEL CLIENTE -->
+
+                <section class="panel">
+
+                    <h2>👤 1. Datos del cliente</h2>
+
+                    <div class="notice">
+                        Utiliza únicamente datos ficticios.
+                        Esta plataforma es un prototipo académico.
+                    </div>
+
+                    <div class="form-grid">
+
+                        <label class="form-field">
+                            Nombre
+                            <input type="text" id="firstName"
+                                placeholder="Nombre de prueba"
+                                required maxlength="60">
+                        </label>
+
+                        <label class="form-field">
+                            Apellido
+                            <input type="text" id="lastName"
+                                placeholder="Apellido de prueba"
+                                required maxlength="60">
+                        </label>
+
+                        <label class="form-field">
+                            Correo electrónico
+                            <input type="email" id="customerEmail"
+                                placeholder="cliente@example.com"
+                                required>
+                        </label>
+
+                        <label class="form-field">
+                            Teléfono
+                            <input type="tel" id="customerPhone"
+                                placeholder="+56 9 0000 0000"
+                                required>
+                        </label>
+
+                    </div>
+
+                </section>
+
+                <!-- MODALIDAD DE ENTREGA -->
+
+                <section class="panel">
+
+                    <h2>🚚 2. Modalidad de entrega</h2>
+
+                    <label class="delivery-option">
+
+                        <input type="radio" name="delivery"
+                            value="pickup" checked>
+
+                        <div class="delivery-icon">🏪</div>
+
+                        <div class="delivery-description">
+                            <strong>Retiro en sucursal</strong>
+                            <p>Retira tu pedido en el supermercado.</p>
+                        </div>
+
+                        <strong class="delivery-price">Gratis</strong>
+
+                    </label>
+
+                    <label class="delivery-option">
+
+                        <input type="radio" name="delivery"
+                            value="home">
+
+                        <div class="delivery-icon">🚚</div>
+
+                        <div class="delivery-description">
+                            <strong>Despacho a domicilio</strong>
+                            <p>Recibe tu pedido en tu hogar.</p>
+                        </div>
+
+                        <strong class="delivery-price">$2.990</strong>
+
+                    </label>
+
+                    <div id="pickupFields">
+
+                        <label class="form-field">
+                            Selecciona una sucursal
+
+                            <select id="branch" required>
+
+                                <option value="">Seleccionar sucursal</option>
+                                <option>Valparaíso</option>
+                                <option>Viña del Mar 1</option>
+                                <option>Viña del Mar 2</option>
+                                <option>Quilpué 1</option>
+                                <option>Quilpué 2</option>
+                                <option>Quilpué 3</option>
+                                <option>Limache</option>
+                                <option>Casablanca</option>
+
+                            </select>
+
+                        </label>
+
+                    </div>
+
+                    <div id="homeFields" hidden>
+
+                        <label class="form-field">
+                            Comuna
+
+                            <select id="city" disabled>
+
+                                <option value="">Seleccionar comuna</option>
+                                <option>Valparaíso</option>
+                                <option>Viña del Mar</option>
+                                <option>Quilpué</option>
+                                <option>Limache</option>
+                                <option>Casablanca</option>
+
+                            </select>
+
+                        </label>
+
+                        <label class="form-field">
+                            Dirección
+                            <input type="text" id="address"
+                                placeholder="Dirección ficticia" disabled>
+                        </label>
+
+                        <label class="form-field">
+                            Referencia adicional (opcional)
+                            <textarea id="reference" rows="3"
+                                placeholder="Departamento, casa u otra referencia"
+                                disabled></textarea>
+                        </label>
+
+                    </div>
+
+                </section>
+
+                <!-- MEDIO DE PAGO -->
+
+                <section class="panel">
+
+                    <h2>💳 3. Medio de pago</h2>
+
+                    <div class="payment-option">
+
+                        <div class="payment-brand">
+                            Webpay <span>Plus</span>
+                        </div>
+
+                        <p>Pago mediante tarjetas de débito o crédito.</p>
+
+                        <div class="payment-methods">
+                            <span>VISA</span>
+                            <span>Mastercard</span>
+                            <span>Redcompra</span>
+                        </div>
+
+                        <small>
+                            Simulación académica sin conexión real
+                            con Transbank.
+                        </small>
+
+                    </div>
+
+                    <div class="notice">
+                        🔒 No se solicitarán números de tarjetas,
+                        claves bancarias ni se realizarán cobros.
+                    </div>
+
+                </section>
+
+                <!-- CONSENTIMIENTO -->
+
+                <section class="panel">
+
+                    <h2>🛡️ 4. Consentimiento y privacidad</h2>
+
+                    <label class="consent">
+
+                        <input type="checkbox" id="acceptTerms" required>
+
+                        <span>
+                            He leído y acepto los
+                            <a href="legal.html" target="_blank"
+                                rel="noopener">
+                                términos y condiciones de compra.
+                            </a>
+                        </span>
+
+                    </label>
+
+                    <label class="consent">
+
+                        <input type="checkbox" id="acceptPrivacy" required>
+
+                        <span>
+                            He leído la
+                            <a href="legal.html#privacidad"
+                                target="_blank" rel="noopener">
+                                política de privacidad.
+                            </a>
+                        </span>
+
+                    </label>
+
+                    <label class="consent">
+
+                        <input type="checkbox" id="marketing">
+
+                        <span>
+                            Deseo recibir promociones y novedades.
+                            (Opcional, solo demostración).
+                        </span>
+
+                    </label>
+
+                </section>
+
+            </div>
+
+            <!-- RESUMEN -->
+
+            <aside class="panel checkout-summary">
+
+                <h2>Resumen del pedido</h2>
+
+                <div id="checkoutItems"></div>
+
+                <div class="summary-row">
+                    <span>Subtotal productos</span>
+                    <strong id="subtotal">$0</strong>
+                </div>
+
+                <div class="summary-row savings">
+                    <span>Descuento por cupón</span>
+                    <strong id="discount">$0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Costo de entrega</span>
+                    <strong id="shipping">$0</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total a pagar</span>
+                    <strong id="finalTotal">$0</strong>
+                </div>
+
+                <div class="points-preview">
+
+                    <div class="points-icon">🎁</div>
+
+                    <div>
+                        <strong>
+                            Obtendrás
+                            <span id="checkoutPoints">0</span> puntos
+                        </strong>
+
+                        <p>Acumula puntos con tu compra.</p>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="payButton"
+                    class="checkout-btn">
+                    Simular pago →
+                </button>
+
+                <p class="secure-payment">
+                    🔒 Transacción ficticia y sin cobros reales.
+                </p>
+
+                <a href="carrito.html" class="back-link">
+                    ← Volver al carrito
+                </a>
+
+            </aside>
+
+        </form>
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+                <h2>Provi<span>Market</span></h2>
+                <p>Tu supermercado online.</p>
+                <p>Prototipo académico de E-Commerce.</p>
+            </div>
+
+            <div>
+                <h3>Enlaces rápidos</h3>
+                <a href="index.html">Inicio</a>
+                <a href="catalogo.html">Catálogo</a>
+                <a href="recompensas.html">Recompensas</a>
+            </div>
+
+            <div>
+                <h3>Información al cliente</h3>
+                <a href="legal.html#privacidad">Privacidad</a>
+                <a href="legal.html#retracto">Derecho a retracto</a>
+                <a href="legal.html#garantia">Garantía legal</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 ProviMarket | Prototipo académico | INACAP
+        </div>
+
+    </footer>
+
+    <!-- VENTANA DE PAGO SIMULADO -->
+
+    <dialog id="paymentModal" class="payment-modal">
+
+        <div class="modal-content">
+
+            <div class="modal-icon">💳</div>
+
+            <h2>Simulación de Webpay Plus</h2>
+
+            <p>Confirma la operación para finalizar tu pedido.</p>
+
+            <div class="modal-total">
+                <small>Monto de la operación</small>
+                <strong id="modalTotal">$0</strong>
+            </div>
+
+            <div class="notice">
+                Esta operación es ficticia.
+                No se realizará ningún cargo bancario.
+            </div>
+
+            <button type="button" id="approvePayment"
+                class="btn-primary">
+                Aprobar pago simulado
+            </button>
+
+            <button type="button" id="cancelPayment"
+                class="cancel-payment">
+                Cancelar operación
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <div id="notification" class="notification" role="status"></div>
+
+    <script src="./js/app.js"></script>
+    <script src="./js/checkout.js"></script>
+
+</body>
+</html>

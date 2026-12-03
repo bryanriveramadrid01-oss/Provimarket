@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Mi carrito | ProviMarket</title>
+
+    <link rel="stylesheet" href="./css/styles.css">
+
+    <link rel="stylesheet" href="./css/carrito.css">
+
+</head>
+
+<body>
+
+    <!-- BARRA SUPERIOR -->
+
+    <div class="top-bar">
+
+        <span>
+            🚚 Despacho a domicilio y retiro en sucursal
+        </span>
+
+        <span>
+            Prototipo académico
+        </span>
+
+    </div>
+
+    <!-- ENCABEZADO -->
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+
+            <small>SUPERMERCADOS</small>
+
+            <strong>Provi<span>Market</span></strong>
+
+        </a>
+
+        <form
+            class="search-bar"
+            id="searchForm"
+            action="catalogo.html"
+            method="get">
+
+            <input
+                type="search"
+                id="searchInput"
+                name="buscar"
+                placeholder="¿Qué estás buscando?"
+                aria-label="Buscar productos"
+                required>
+
+            <button type="submit" aria-label="Buscar">
+
+                🔍
+
+            </button>
+
+        </form>
+
+        <div class="header-actions">
+
+            <a href="recompensas.html">
+
+                🎁 Mis puntos
+
+            </a>
+
+            <a href="carrito.html" class="cart-icon">
+
+                🛒 Mi carrito
+
+                <b id="cartCount">0</b>
+
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+
+    <nav class="navigation">
+
+        <a href="index.html">Inicio</a>
+
+        <a href="catalogo.html">Catálogo</a>
+
+        <a href="catalogo.html?ofertas=1">
+
+            Promociones
+
+        </a>
+
+        <a href="recompensas.html">
+
+            Recompensas
+
+        </a>
+
+        <a href="legal.html">
+
+            Información legal
+
+        </a>
+
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="cart-container">
+
+        <!-- PROGRESO DE COMPRA -->
+
+        <section class="checkout-progress">
+
+            <div class="progress-step active">
+
+                <span>1</span>
+
+                <strong>Mi carrito</strong>
+
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step">
+
+                <span>2</span>
+
+                <strong>Entrega y pago</strong>
+
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step">
+
+                <span>3</span>
+
+                <strong>Confirmación</strong>
+
+            </div>
+
+        </section>
+
+        <!-- TÍTULO -->
+
+        <section class="cart-heading">
+
+            <div>
+
+                <h1>🛒 Mi carrito de compras</h1>
+
+                <p>
+
+                    Revisa tus productos antes de finalizar
+                    tu pedido.
+
+                </p>
+
+            </div>
+
+            <a href="catalogo.html"
+                class="continue-shopping">
+
+                ← Continuar comprando
+
+            </a>
+
+        </section>
+
+        <!-- DISTRIBUCIÓN DEL CARRITO -->
+
+        <div class="cart-layout">
+
+            <div class="cart-main">
+
+                <!-- PRODUCTOS -->
+
+                <section class="cart-products-panel">
+
+                    <div class="cart-panel-heading">
+
+                        <h2>
+
+                            Mis productos
+
+                            (<span id="cartProductCount">0</span>)
+
+                        </h2>
+
+                        <button
+                            type="button"
+                            id="clearCartBtn"
+                            class="clear-cart-btn">
+
+                            Vaciar carrito
+
+                        </button>
+
+                    </div>
+
+                    <!-- PRODUCTOS GENERADOS CON JAVASCRIPT -->
+
+                    <div id="cartItems"></div>
+
+                    <!-- CARRITO VACÍO -->
+
+                    <div
+                        id="emptyCart"
+                        class="empty-cart"
+                        hidden>
+
+                        <div class="empty-cart-icon">
+
+                            🛒
+
+                        </div>
+
+                        <h2>Tu carrito está vacío</h2>
+
+                        <p>
+
+                            Explora nuestro catálogo y agrega
+                            tus productos favoritos.
+
+                        </p>
+
+                        <a href="catalogo.html"
+                            class="btn-primary">
+
+                            Explorar productos
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+                <!-- CUPONES DE DESCUENTO -->
+
+                <section class="coupon-panel">
+
+                    <h2>🏷️ Cupones de descuento</h2>
+
+                    <p>
+
+                        Ingresa un cupón promocional o un
+                        código obtenido mediante el canje
+                        de puntos del Club ProviMarket.
+
+                    </p>
+
+                    <form
+                        id="couponForm"
+                        class="coupon-form">
+
+                        <input
+                            type="text"
+                            id="couponInput"
+                            placeholder="Ingresa tu cupón"
+                            aria-label="Código de descuento"
+                            autocomplete="off"
+                            required>
+
+                        <button
+                            type="submit"
+                            id="applyCouponBtn">
+
+                            Aplicar
+
+                        </button>
+
+                    </form>
+
+                    <p
+                        id="couponMessage"
+                        role="status"
+                        aria-live="polite">
+
+                    </p>
+
+                    <!-- CUPÓN ACTIVO -->
+
+                    <div id="activeCoupon" hidden>
+
+                        <p>
+
+                            Cupón aplicado:
+
+                            <strong id="activeCouponCode">
+
+                            </strong>
+
+                        </p>
+
+                        <button
+                            type="button"
+                            id="removeCouponBtn"
+                            class="remove-coupon-btn">
+
+                            Eliminar cupón
+
+                        </button>
+
+                    </div>
+
+                    <!-- CUPONES DE DEMOSTRACIÓN -->
+
+                    <div class="coupon-demo">
+
+                        <strong>
+
+                            🎁 Cupones de demostración
+
+                        </strong>
+
+                        <p>
+
+                            <b>PROVI10:</b>
+
+                            10% de descuento en productos.
+
+                        </p>
+
+                        <p>
+
+                            <b>BIENVENIDA:</b>
+
+                            $1.000 de descuento en compras
+                            desde $10.000.
+
+                        </p>
+
+                        <small>
+
+                            Se permite un cupón por pedido.
+
+                            Los cupones promocionales y las
+                            recompensas no son acumulables
+                            entre sí.
+
+                        </small>
+
+                    </div>
+
+                    <!-- CLUB PROVIMARKET -->
+
+                    <div class="coupon-demo">
+
+                        <strong>
+
+                            ⭐ Club ProviMarket
+
+                        </strong>
+
+                        <p>
+
+                            Utiliza tus puntos para obtener
+                            cupones de descuento y beneficios
+                            de despacho gratuito.
+
+                        </p>
+
+                        <p>
+
+                            Los códigos obtenidos mediante
+                            recompensas son de un solo uso.
+
+                        </p>
+
+                        <p>
+
+                            Los descuentos de monto fijo se
+                            limitan al valor de los productos
+                            del pedido. No generan saldo a favor.
+
+                        </p>
+
+                        <a href="recompensas.html"
+                            class="btn-primary">
+
+                            Ver mis recompensas →
+
+                        </a>
+
+                    </div>
+
+                    <!-- BENEFICIO DE DESPACHO -->
+
+                    <div
+                        id="shippingBenefit"
+                        class="coupon-demo"
+                        hidden>
+
+                        <strong>
+
+                            🚚 ¡Tienes despacho gratuito!
+
+                        </strong>
+
+                        <p>
+
+                            Selecciona despacho a domicilio
+                            durante el proceso de compra
+                            para utilizar este beneficio.
+
+                        </p>
+
+                        <small>
+
+                            Si seleccionas retiro en sucursal,
+                            tu recompensa permanecerá disponible.
+
+                        </small>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- RESUMEN DEL PEDIDO -->
+
+            <aside class="order-summary">
+
+                <h2>Resumen de mi compra</h2>
+
+                <div class="summary-row">
+
+                    <span>Productos</span>
+
+                    <strong id="summaryQuantity">0</strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Subtotal sin descuentos</span>
+
+                    <strong id="subtotal">$0</strong>
+
+                </div>
+
+                <div class="summary-row savings">
+
+                    <span>Descuento por promociones</span>
+
+                    <strong id="productDiscount">$0</strong>
+
+                </div>
+
+                <div class="summary-row savings">
+
+                    <span>Descuento por cupón</span>
+
+                    <strong id="couponDiscount">$0</strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Entrega</span>
+
+                    <small>Por seleccionar</small>
+
+                </div>
+
+                <hr>
+
+                <div class="summary-total">
+
+                    <span>Total estimado</span>
+
+                    <strong id="cartTotal">$0</strong>
+
+                </div>
+
+                <div class="total-savings">
+
+                    <span>¡Estás ahorrando!</span>
+
+                    <strong id="totalSavings">$0</strong>
+
+                </div>
+
+                <!-- PUNTOS Y GAMIFICACIÓN -->
+
+                <div class="points-preview">
+
+                    <div class="points-icon">
+
+                        🎁
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+
+                            Acumula
+
+                            <span id="estimatedPoints">0</span>
+
+                            puntos
+
+                        </strong>
+
+                        <p>
+
+                            Obtén 1 punto por cada $100
+                            pagados en productos.
+
+                        </p>
+
+                        <a href="recompensas.html">
+
+                            Conocer beneficios →
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- FINALIZAR COMPRA -->
+
+                <button
+                    type="button"
+                    id="checkoutBtn"
+                    class="checkout-btn"
+                    disabled>
+
+                    Continuar con la compra →
+
+                </button>
+
+                <p class="secure-payment">
+
+                    🔒 Pago simulado mediante Webpay Plus.
+
+                    No se realizarán cobros reales.
+
+                </p>
+
+                <p class="cart-legal">
+
+                    Consulta nuestras
+
+                    <a href="legal.html#terminos">
+
+                        condiciones de compra
+
+                    </a>
+
+                    y
+
+                    <a href="legal.html#privacidad">
+
+                        política de privacidad.
+
+                    </a>
+
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+
+                <h2>Provi<span>Market</span></h2>
+
+                <p>
+
+                    Una nueva experiencia de compra digital
+                    para nuestros clientes.
+
+                </p>
+
+                <p>
+
+                    Prototipo académico desarrollado
+                    para la asignatura de E-Commerce.
+
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>Enlaces rápidos</h3>
+
+                <a href="index.html">
+
+                    Inicio
+
+                </a>
+
+                <a href="catalogo.html">
+
+                    Catálogo
+
+                </a>
+
+                <a href="catalogo.html?ofertas=1">
+
+                    Promociones
+
+                </a>
+
+                <a href="recompensas.html">
+
+                    Mis recompensas
+
+                </a>
+
+            </div>
+
+            <div>
+
+                <h3>Información al cliente</h3>
+
+                <a href="legal.html#privacidad">
+
+                    Política de privacidad
+
+                </a>
+
+                <a href="legal.html#retracto">
+
+                    Derecho a retracto
+
+                </a>
+
+                <a href="legal.html#garantia">
+
+                    Garantía legal
+
+                </a>
+
+                <a href="legal.html#terminos">
+
+                    Términos y condiciones
+
+                </a>
+
+                <a href="legal.html#consentimiento">
+
+                    Preferencias de privacidad
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            © 2026 ProviMarket |
+            Prototipo académico |
+            INACAP
+
+        </div>
+
+    </footer>
+
+    <!-- NOTIFICACIONES -->
+
+    <div
+        id="notification"
+        class="notification"
+        role="status"
+        aria-live="polite">
+
+    </div>
+
+    <!-- ARCHIVOS JAVASCRIPT -->
+
+    <script src="./js/app.js"></script>
+
+    <script src="./js/carrito.js"></script>
+
+</body>
+
+</html>

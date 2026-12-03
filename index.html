@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProviMarket | Supermercado Online</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <span>🚚 Despacho a domicilio y retiro en sucursal</span>
+        <span>Prototipo académico</span>
+    </div>
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            <small>SUPERMERCADOS</small>
+            <strong>Provi<span>Market</span></strong>
+        </a>
+
+        <form class="search-bar" id="searchForm">
+            <input type="search" id="searchInput"
+                placeholder="¿Qué estás buscando?"
+                aria-label="Buscar productos">
+            <button type="submit" aria-label="Buscar">🔍</button>
+        </form>
+
+        <div class="header-actions">
+            <a href="recompensas.html">
+                🎁 Mis puntos
+            </a>
+
+            <a href="carrito.html" class="cart-icon">
+                🛒 Mi carrito
+                <b id="cartCount">0</b>
+            </a>
+        </div>
+
+    </header>
+
+    <nav class="navigation">
+        <a href="index.html" class="active">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="catalogo.html?ofertas=1">Promociones</a>
+        <a href="recompensas.html">Recompensas</a>
+        <a href="legal.html">Información legal</a>
+    </nav>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="hero-label">
+                    TU SUPERMERCADO ONLINE
+                </span>
+
+                <h1>Ahorra más con <span>ProviMarket</span></h1>
+
+                <p>
+                    Encuentra tus productos favoritos y disfruta
+                    de una nueva experiencia de compra desde tu hogar.
+                </p>
+
+                <a href="catalogo.html" class="btn-primary">
+                    Comprar ahora →
+                </a>
+
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-food">🍎 🥛 🥖</div>
+                <div class="hero-cart">🛒</div>
+            </div>
+
+        </section>
+
+        <section class="benefits">
+
+            <article class="benefit-card">
+                <span class="benefit-icon">🚚</span>
+                <div>
+                    <h3>Despacho a domicilio</h3>
+                    <p>Recibe tus compras en casa.</p>
+                </div>
+            </article>
+
+            <article class="benefit-card">
+                <span class="benefit-icon">🏪</span>
+                <div>
+                    <h3>Retiro en sucursal</h3>
+                    <p>Elige dónde retirar tu pedido.</p>
+                </div>
+            </article>
+
+            <article class="benefit-card">
+                <span class="benefit-icon">💳</span>
+                <div>
+                    <h3>Pago simulado</h3>
+                    <p>Sin transacciones reales.</p>
+                </div>
+            </article>
+
+            <article class="benefit-card">
+                <span class="benefit-icon">🎁</span>
+                <div>
+                    <h3>Acumula puntos</h3>
+                    <p>Descubre nuestras recompensas.</p>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="section-container">
+
+            <div class="section-heading">
+                <h2>Compra por categorías</h2>
+                <p>Encuentra todo lo que necesitas.</p>
+            </div>
+
+            <div class="categories">
+
+                <a href="catalogo.html?categoria=abarrotes"
+                   class="category-card">
+                    <span>🍚</span>
+                    <h3>Abarrotes</h3>
+                </a>
+
+                <a href="catalogo.html?categoria=lacteos"
+                   class="category-card">
+                    <span>🥛</span>
+                    <h3>Lácteos</h3>
+                </a>
+
+                <a href="catalogo.html?categoria=frutas"
+                   class="category-card">
+                    <span>🍎</span>
+                    <h3>Frutas y verduras</h3>
+                </a>
+
+                <a href="catalogo.html?categoria=carnes"
+                   class="category-card">
+                    <span>🥩</span>
+                    <h3>Carnes y fiambres</h3>
+                </a>
+
+                <a href="catalogo.html?categoria=congelados"
+                   class="category-card">
+                    <span>🧊</span>
+                    <h3>Congelados</h3>
+                </a>
+
+                <a href="catalogo.html?categoria=limpieza"
+                   class="category-card">
+                    <span>🧴</span>
+                    <h3>Limpieza</h3>
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="promotion-section">
+
+            <div>
+                <small>BENEFICIOS ONLINE</small>
+
+                <h2>¡Descubre nuestros beneficios!</h2>
+
+                <p>
+                    Encuentra promociones y conoce nuestro
+                    programa de puntos y recompensas.
+                </p>
+
+                <a href="recompensas.html" class="btn-white">
+                    Conocer beneficios
+                </a>
+            </div>
+
+            <span class="promotion-icon">🎁</span>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+                <h2>Provi<span>Market</span></h2>
+                <p>Una nueva experiencia de compra digital.</p>
+            </div>
+
+            <div>
+                <h3>Información legal</h3>
+                <a href="legal.html">Política de privacidad</a>
+                <a href="legal.html#retracto">Derecho a retracto</a>
+                <a href="legal.html#garantia">Garantía legal</a>
+            </div>
+
+            <div>
+                <h3>Comparte nuestro sitio</h3>
+
+                <div class="social-links">
+                    <button id="shareFacebook">Facebook</button>
+                    <button id="shareWhatsApp">WhatsApp</button>
+                    <button id="copyLink">Copiar enlace</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 ProviMarket | Prototipo académico E-Commerce | INACAP
+        </div>
+
+    </footer>
+
+    <div id="notification" class="notification"
+         role="status" aria-live="polite"></div>
+
+    <script src="./js/app.js"></script>
+
+</body>
+</html>

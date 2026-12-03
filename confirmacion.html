@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Pedido confirmado | ProviMarket</title>
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/carrito.css">
+    <link rel="stylesheet" href="./css/checkout.css">
+    <link rel="stylesheet" href="./css/confirmacion.css">
+
+</head>
+
+<body>
+
+    <!-- BARRA SUPERIOR -->
+
+    <div class="top-bar">
+
+        <span>🚚 Despacho a domicilio y retiro en sucursal</span>
+
+        <span>Prototipo académico</span>
+
+    </div>
+
+    <!-- ENCABEZADO -->
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+
+            <small>SUPERMERCADOS</small>
+
+            <strong>Provi<span>Market</span></strong>
+
+        </a>
+
+        <form class="search-bar"
+            action="catalogo.html" method="get">
+
+            <input type="search"
+                name="buscar"
+                placeholder="¿Qué estás buscando?"
+                aria-label="Buscar productos"
+                required>
+
+            <button type="submit" aria-label="Buscar">
+                🔍
+            </button>
+
+        </form>
+
+        <div class="header-actions">
+
+            <a href="recompensas.html">
+                🎁 Mis puntos
+            </a>
+
+            <a href="carrito.html" class="cart-icon">
+                🛒 Mi carrito <b id="cartCount">0</b>
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- NAVEGACIÓN -->
+
+    <nav class="navigation">
+
+        <a href="index.html">Inicio</a>
+
+        <a href="catalogo.html">Catálogo</a>
+
+        <a href="catalogo.html?ofertas=1">Promociones</a>
+
+        <a href="recompensas.html">Recompensas</a>
+
+        <a href="legal.html">Información legal</a>
+
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="confirmation-container">
+
+        <!-- SIN PEDIDOS -->
+
+        <section id="noOrder" class="confirmation-panel" hidden>
+
+            <div class="empty-order">
+
+                <div class="empty-order-icon">🛒</div>
+
+                <h1>No encontramos un pedido</h1>
+
+                <p>
+                    Explora nuestro catálogo y realiza
+                    una compra de demostración.
+                </p>
+
+                <a href="catalogo.html"
+                    class="confirmation-primary">
+
+                    Explorar catálogo
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- PEDIDO CONFIRMADO -->
+
+        <div id="orderContent" hidden>
+
+            <!-- PROGRESO -->
+
+            <section class="checkout-progress">
+
+                <div class="progress-step completed">
+
+                    <span>✓</span>
+
+                    <strong>Mi carrito</strong>
+
+                </div>
+
+                <div class="progress-line"></div>
+
+                <div class="progress-step completed">
+
+                    <span>✓</span>
+
+                    <strong>Entrega y pago</strong>
+
+                </div>
+
+                <div class="progress-line"></div>
+
+                <div class="progress-step completed">
+
+                    <span>✓</span>
+
+                    <strong>Confirmación</strong>
+
+                </div>
+
+            </section>
+
+            <!-- MENSAJE DE ÉXITO -->
+
+            <section class="success-banner">
+
+                <div class="success-icon">✓</div>
+
+                <span class="success-label">
+                    PEDIDO CONFIRMADO
+                </span>
+
+                <h1>¡Gracias por tu compra!</h1>
+
+                <p>
+                    Tu pedido de demostración ha sido
+                    registrado correctamente.
+                </p>
+
+                <div class="order-number">
+
+                    <small>Número de pedido</small>
+
+                    <strong id="orderNumber">---</strong>
+
+                </div>
+
+                <p class="simulation-notice">
+                    Prototipo académico. No se ha realizado
+                    ningún cobro ni pedido real.
+                </p>
+
+            </section>
+
+            <div class="confirmation-layout">
+
+                <div class="confirmation-main">
+
+                    <!-- INFORMACIÓN DEL PEDIDO -->
+
+                    <section class="confirmation-panel">
+
+                        <h2>📋 Información del pedido</h2>
+
+                        <div class="order-information">
+
+                            <div class="information-item">
+
+                                <small>Fecha del pedido</small>
+
+                                <strong id="orderDate">---</strong>
+
+                            </div>
+
+                            <div class="information-item">
+
+                                <small>Estado</small>
+
+                                <strong class="status-approved">
+                                    Pago simulado aprobado
+                                </strong>
+
+                            </div>
+
+                            <div class="information-item">
+
+                                <small>Medio de pago</small>
+
+                                <strong>Webpay Plus simulado</strong>
+
+                            </div>
+
+                            <div class="information-item">
+
+                                <small>Modalidad de entrega</small>
+
+                                <strong id="deliveryMethod">---</strong>
+
+                            </div>
+
+                            <div class="information-item">
+
+                                <small>Sucursal o comuna</small>
+
+                                <strong id="deliveryLocation">---</strong>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- PRODUCTOS -->
+
+                    <section class="confirmation-panel">
+
+                        <h2>🛍️ Productos comprados</h2>
+
+                        <div id="orderItems"></div>
+
+                    </section>
+
+                    <!-- REDES SOCIALES -->
+
+                    <section class="confirmation-panel social-panel">
+
+                        <h2>📱 Comparte ProviMarket</h2>
+
+                        <p>
+                            Comparte nuestro supermercado online
+                            con tus amigos y familiares.
+                        </p>
+
+                        <div class="social-buttons">
+
+                            <button type="button"
+                                id="shareWhatsApp"
+                                class="social-button whatsapp">
+
+                                WhatsApp
+
+                            </button>
+
+                            <button type="button"
+                                id="shareFacebook"
+                                class="social-button facebook">
+
+                                Facebook
+
+                            </button>
+
+                            <button type="button"
+                                id="copyLink"
+                                class="social-button copy-link">
+
+                                🔗 Copiar enlace
+
+                            </button>
+
+                        </div>
+
+                        <small id="shareMessage" role="status"></small>
+
+                        <small class="social-privacy">
+                            No se compartirán datos personales
+                            ni información de tu pedido.
+                        </small>
+
+                    </section>
+
+                </div>
+
+                <!-- RESUMEN DE COMPRA -->
+
+                <aside class="confirmation-sidebar">
+
+                    <section class="confirmation-panel">
+
+                        <h2>Resumen de compra</h2>
+
+                        <div class="confirmation-row">
+
+                            <span>Subtotal</span>
+
+                            <strong id="orderSubtotal">$0</strong>
+
+                        </div>
+
+                        <div class="confirmation-row">
+
+                            <span>Descuento por cupón</span>
+
+                            <strong id="orderDiscount"
+                                class="green-text">$0</strong>
+
+                        </div>
+
+                        <div class="confirmation-row">
+
+                            <span>Entrega</span>
+
+                            <strong id="orderShipping">$0</strong>
+
+                        </div>
+
+                        <div class="confirmation-total">
+
+                            <span>Total simulado</span>
+
+                            <strong id="orderTotal">$0</strong>
+
+                        </div>
+
+                        <div class="savings-box">
+
+                            <span>🏷️ Ahorro obtenido</span>
+
+                            <strong id="orderSavings">$0</strong>
+
+                        </div>
+
+                    </section>
+
+                    <!-- PUNTOS -->
+
+                    <section class="rewards-earned">
+
+                        <div class="reward-icon">🎁</div>
+
+                        <h2>¡Ganaste puntos!</h2>
+
+                        <strong id="earnedPoints"
+                            class="earned-points">0</strong>
+
+                        <span>Puntos obtenidos</span>
+
+                        <div class="points-divider"></div>
+
+                        <p>Tu saldo acumulado</p>
+
+                        <strong id="totalPoints">0 puntos</strong>
+
+                        <a href="recompensas.html"
+                            class="reward-button">
+
+                            Ver mis recompensas →
+
+                        </a>
+
+                    </section>
+
+                    <!-- ACCIONES -->
+
+                    <section class="confirmation-actions">
+
+                        <a href="catalogo.html"
+                            class="confirmation-primary">
+
+                            Continuar comprando →
+
+                        </a>
+
+                        <button type="button"
+                            id="printOrder"
+                            class="confirmation-secondary">
+
+                            🖨️ Imprimir comprobante
+
+                        </button>
+
+                        <a href="index.html"
+                            class="confirmation-secondary">
+
+                            Volver al inicio
+
+                        </a>
+
+                    </section>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+
+                <h2>Provi<span>Market</span></h2>
+
+                <p>Tu supermercado online.</p>
+
+                <p>Prototipo académico de E-Commerce.</p>
+
+            </div>
+
+            <div>
+
+                <h3>Enlaces rápidos</h3>
+
+                <a href="index.html">Inicio</a>
+
+                <a href="catalogo.html">Catálogo</a>
+
+                <a href="recompensas.html">Recompensas</a>
+
+            </div>
+
+            <div>
+
+                <h3>Información al cliente</h3>
+
+                <a href="legal.html#privacidad">
+                    Política de privacidad
+                </a>
+
+                <a href="legal.html#retracto">
+                    Derecho a retracto
+                </a>
+
+                <a href="legal.html#garantia">
+                    Garantía legal
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            © 2026 ProviMarket |
+            Prototipo académico | INACAP
+
+        </div>
+
+    </footer>
+
+    <script src="./js/app.js"></script>
+    <script src="./js/confirmacion.js"></script>
+
+</body>
+</html>
