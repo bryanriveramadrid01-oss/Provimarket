@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Mis recompensas | ProviMarket</title>
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/recompensas.css">
+
+</head>
+
+<body>
+
+    <!-- BARRA SUPERIOR -->
+
+    <div class="top-bar">
+
+        <span>🚚 Despacho a domicilio y retiro en sucursal</span>
+
+        <span>Prototipo académico</span>
+
+    </div>
+
+    <!-- ENCABEZADO -->
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+
+            <small>SUPERMERCADOS</small>
+
+            <strong>Provi<span>Market</span></strong>
+
+        </a>
+
+        <form class="search-bar"
+            action="catalogo.html" method="get">
+
+            <input type="search"
+                name="buscar"
+                placeholder="¿Qué estás buscando?"
+                aria-label="Buscar productos"
+                required>
+
+            <button type="submit" aria-label="Buscar">
+                🔍
+            </button>
+
+        </form>
+
+        <div class="header-actions">
+
+            <a href="recompensas.html">
+                🎁 Mis puntos
+            </a>
+
+            <a href="carrito.html" class="cart-icon">
+
+                🛒 Mi carrito
+
+                <b id="cartCount">0</b>
+
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+
+    <nav class="navigation">
+
+        <a href="index.html">Inicio</a>
+
+        <a href="catalogo.html">Catálogo</a>
+
+        <a href="catalogo.html?ofertas=1">
+            Promociones
+        </a>
+
+        <a href="recompensas.html" aria-current="page">
+            Recompensas
+        </a>
+
+        <a href="legal.html">Información legal</a>
+
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="rewards-container">
+
+        <!-- BANNER PRINCIPAL -->
+
+        <section class="rewards-hero">
+
+            <div class="rewards-hero-content">
+
+                <span class="club-label">
+                    CLUB DE BENEFICIOS
+                </span>
+
+                <h1>Club ProviMarket</h1>
+
+                <p>
+                    Tus compras tienen recompensa.
+                    Acumula puntos y descubre nuevos beneficios.
+                </p>
+
+                <a href="catalogo.html"
+                    class="rewards-primary">
+
+                    Explorar productos →
+
+                </a>
+
+            </div>
+
+            <div class="hero-decoration"
+                aria-hidden="true">
+
+                🎁
+
+            </div>
+
+        </section>
+
+        <!-- SALDO Y NIVEL -->
+
+        <section class="membership-grid">
+
+            <article class="membership-card points-card">
+
+                <span>Mis puntos disponibles</span>
+
+                <strong id="availablePoints"
+                    class="points-number">
+
+                    0
+
+                </strong>
+
+                <p>
+                    Acumula 1 punto por cada $100
+                    en productos pagados.
+                </p>
+
+                <div class="membership-icon">⭐</div>
+
+            </article>
+
+            <article class="membership-card level-card">
+
+                <span>Mi nivel actual</span>
+
+                <div id="levelIcon" class="level-icon">
+                    🥉
+                </div>
+
+                <strong id="currentLevel"
+                    class="current-level">
+
+                    Bronce
+
+                </strong>
+
+                <p id="levelDescription">
+                    Bienvenido al Club ProviMarket.
+                </p>
+
+            </article>
+
+            <article class="membership-card progress-card">
+
+                <span>Progreso de mi nivel</span>
+
+                <h2 id="nextLevel">
+                    Próximo nivel: Plata
+                </h2>
+
+                <progress id="levelProgress"
+                    class="level-progress"
+                    value="0" max="100"
+                    aria-label="Progreso al siguiente nivel">
+                </progress>
+
+                <div class="progress-information">
+
+                    <span id="progressPercentage">0%</span>
+
+                    <span id="remainingPoints">
+                        Faltan 500 puntos
+                    </span>
+
+                </div>
+
+                <p>
+                    Consulta tu progreso y utiliza
+                    tus puntos cuando lo desees.
+                </p>
+
+            </article>
+
+        </section>
+
+        <!-- CÓMO FUNCIONA -->
+
+        <section class="rewards-section">
+
+            <div class="section-heading">
+
+                <h2>¿Cómo funciona?</h2>
+
+                <p>
+                    Disfruta de los beneficios en tres pasos.
+                </p>
+
+            </div>
+
+            <div class="how-it-works">
+
+                <article class="how-card">
+
+                    <div class="how-icon">🛒</div>
+
+                    <h3>1. Realiza tus compras</h3>
+
+                    <p>
+                        Selecciona tus productos favoritos
+                        y completa un pedido simulado.
+                    </p>
+
+                </article>
+
+                <article class="how-card">
+
+                    <div class="how-icon">⭐</div>
+
+                    <h3>2. Acumula puntos</h3>
+
+                    <p>
+                        Recibe puntos según el monto
+                        de los productos pagados.
+                    </p>
+
+                </article>
+
+                <article class="how-card">
+
+                    <div class="how-icon">🎁</div>
+
+                    <h3>3. Canjea recompensas</h3>
+
+                    <p>
+                        Utiliza tus puntos para obtener
+                        beneficios de demostración.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- NIVELES -->
+
+        <section class="rewards-section">
+
+            <div class="section-heading">
+
+                <h2>Niveles del Club ProviMarket</h2>
+
+                <p>
+                    Conoce las categorías de nuestro
+                    programa de recompensas.
+                </p>
+
+            </div>
+
+            <div class="levels-grid">
+
+                <article class="tier-card bronze"
+                    data-level="Bronce">
+
+                    <div class="tier-icon">🥉</div>
+
+                    <h3>Bronce</h3>
+
+                    <strong>0 - 499 puntos</strong>
+
+                    <p>Nivel inicial del programa.</p>
+
+                </article>
+
+                <article class="tier-card silver"
+                    data-level="Plata">
+
+                    <div class="tier-icon">🥈</div>
+
+                    <h3>Plata</h3>
+
+                    <strong>500 - 1.499 puntos</strong>
+
+                    <p>Segundo nivel del programa.</p>
+
+                </article>
+
+                <article class="tier-card gold"
+                    data-level="Oro">
+
+                    <div class="tier-icon">🥇</div>
+
+                    <h3>Oro</h3>
+
+                    <strong>1.500 - 2.999 puntos</strong>
+
+                    <p>Tercer nivel del programa.</p>
+
+                </article>
+
+                <article class="tier-card diamond"
+                    data-level="Diamante">
+
+                    <div class="tier-icon">💎</div>
+
+                    <h3>Diamante</h3>
+
+                    <strong>Desde 3.000 puntos</strong>
+
+                    <p>Nivel máximo del programa.</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CATÁLOGO DE RECOMPENSAS -->
+
+        <section class="rewards-section">
+
+            <div class="section-heading">
+
+                <h2>Canjea tus puntos</h2>
+
+                <p>
+                    Selecciona el beneficio que prefieras.
+                </p>
+
+            </div>
+
+            <div id="rewardsCatalog"
+                class="rewards-catalog">
+
+                <!-- Generado mediante JavaScript -->
+
+            </div>
+
+        </section>
+
+        <!-- HISTORIAL -->
+
+        <section class="rewards-section history-section">
+
+            <div class="section-heading">
+
+                <h2>📋 Historial de recompensas</h2>
+
+                <p>
+                    Revisa los beneficios que has canjeado.
+                </p>
+
+            </div>
+
+            <div id="emptyHistory"
+                class="empty-history">
+
+                <div>🎟️</div>
+
+                <h3>Aún no tienes recompensas canjeadas</h3>
+
+                <p>
+                    Tus beneficios aparecerán en esta sección.
+                </p>
+
+            </div>
+
+            <div id="historyContainer"></div>
+
+        </section>
+
+        <!-- CONDICIONES -->
+
+        <section class="rewards-terms">
+
+            <h2>Información del programa</h2>
+
+            <ul>
+
+                <li>
+                    Los puntos se obtienen mediante
+                    compras simuladas.
+                </li>
+
+                <li>
+                    Los niveles se calculan según
+                    el saldo de puntos disponible.
+                </li>
+
+                <li>
+                    Los puntos utilizados en un canje
+                    se descuentan del saldo.
+                </li>
+
+                <li>
+                    No es obligatorio participar
+                    en el programa de recompensas.
+                </li>
+
+                <li>
+                    Los beneficios son ficticios
+                    y no poseen valor monetario real.
+                </li>
+
+                <li>
+                    Los códigos de recompensa se generan
+                    como demostración académica.
+                </li>
+
+            </ul>
+
+            <a href="legal.html">
+                Consultar información legal →
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- MODAL DE CANJE -->
+
+    <dialog id="redeemModal" class="redeem-modal">
+
+        <div class="redeem-modal-content">
+
+            <div id="modalRewardIcon"
+                class="modal-reward-icon">
+
+                🎁
+
+            </div>
+
+            <h2>Confirmar canje</h2>
+
+            <p id="modalRewardName">Recompensa</p>
+
+            <div class="redeem-summary">
+
+                <div>
+
+                    <span>Puntos necesarios</span>
+
+                    <strong id="modalRewardCost">0</strong>
+
+                </div>
+
+                <div>
+
+                    <span>Saldo después del canje</span>
+
+                    <strong id="modalRemainingPoints">0</strong>
+
+                </div>
+
+            </div>
+
+            <p class="modal-notice">
+
+                Este canje es simulado y descontará
+                los puntos de tu saldo local.
+
+            </p>
+
+            <button type="button"
+                id="confirmRedeem"
+                class="rewards-primary">
+
+                Confirmar canje
+
+            </button>
+
+            <button type="button"
+                id="cancelRedeem"
+                class="rewards-secondary">
+
+                Cancelar
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- NOTIFICACIONES -->
+
+    <div id="rewardNotification"
+        class="reward-notification"
+        role="status"
+        aria-live="polite">
+
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+
+                <h2>Provi<span>Market</span></h2>
+
+                <p>Tu supermercado online.</p>
+
+                <p>Prototipo académico de E-Commerce.</p>
+
+            </div>
+
+            <div>
+
+                <h3>Enlaces rápidos</h3>
+
+                <a href="index.html">Inicio</a>
+
+                <a href="catalogo.html">Catálogo</a>
+
+                <a href="recompensas.html">Recompensas</a>
+
+            </div>
+
+            <div>
+
+                <h3>Información al cliente</h3>
+
+                <a href="legal.html#privacidad">
+                    Política de privacidad
+                </a>
+
+                <a href="legal.html#retracto">
+                    Derecho a retracto
+                </a>
+
+                <a href="legal.html#garantia">
+                    Garantía legal
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            © 2026 ProviMarket |
+            Prototipo académico | INACAP
+
+        </div>
+
+    </footer>
+
+    <script src="./js/app.js"></script>
+    <script src="./js/recompensas.js"></script>
+
+</body>
+</html>
