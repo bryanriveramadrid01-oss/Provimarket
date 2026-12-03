@@ -1,0 +1,729 @@
+
+/* CONFIGURACIÓN GENERAL */
+
+.rewards-container {
+    max-width: 1250px;
+    margin: 35px auto;
+    padding: 0 20px;
+    color: #203976;
+}
+
+.rewards-container [hidden] {
+    display: none !important;
+}
+
+/* BANNER PRINCIPAL */
+
+.rewards-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 55px;
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg, #142754, #203976, #34549a
+    );
+    color: white;
+    margin-bottom: 30px;
+}
+
+.rewards-hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+}
+
+.club-label {
+    display: inline-block;
+    color: #fdba74;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.rewards-hero h1 {
+    color: white;
+    font-size: 46px;
+    margin: 0 0 18px;
+}
+
+.rewards-hero p {
+    color: #e2e8f0;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.hero-decoration {
+    font-size: 145px;
+    transform: rotate(-12deg);
+    filter: drop-shadow(0 12px 15px #00000030);
+}
+
+/* BOTONES */
+
+.rewards-primary,
+.rewards-secondary {
+    display: inline-block;
+    border-radius: 9px;
+    padding: 14px 22px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s;
+    box-sizing: border-box;
+}
+
+.rewards-primary {
+    color: #142754;
+    background: #f58220;
+    border: 1px solid #f58220;
+}
+
+.rewards-primary:hover {
+    background: #fb923c;
+}
+
+.rewards-secondary {
+    background: white;
+    color: #203976;
+    border: 1px solid #cbd5e1;
+}
+
+.rewards-secondary:hover {
+    background: #eaf0fb;
+}
+
+.rewards-primary:disabled {
+    background: #e2e8f0;
+    color: #64748b;
+    border-color: #e2e8f0;
+    cursor: not-allowed;
+}
+
+/* TARJETAS DE MEMBRESÍA */
+
+.membership-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 45px;
+}
+
+.membership-card {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 28px;
+    box-shadow: 0 4px 15px #00000005;
+}
+
+.membership-card > span {
+    display: block;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.membership-card p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+.points-card {
+    background: linear-gradient(
+        135deg, #fff7ed, #ffedd5
+    );
+    border-color: #fed7aa;
+}
+
+.points-number {
+    display: block;
+    font-size: 55px;
+    font-weight: 800;
+    color: #c2410c;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.membership-icon {
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    font-size: 40px;
+    opacity: .65;
+}
+
+.level-card {
+    text-align: center;
+}
+
+.level-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.current-level {
+    display: block;
+    font-size: 28px;
+    color: #203976;
+}
+
+.progress-card h2 {
+    font-size: 19px;
+    color: #203976;
+    margin-bottom: 20px;
+}
+
+.level-progress {
+    width: 100%;
+    height: 14px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    appearance: none;
+    background: #e2e8f0;
+}
+
+.level-progress::-webkit-progress-bar {
+    background: #e2e8f0;
+    border-radius: 20px;
+}
+
+.level-progress::-webkit-progress-value {
+    background: linear-gradient(
+        90deg, #f58220, #fbbf24
+    );
+    border-radius: 20px;
+}
+
+.level-progress::-moz-progress-bar {
+    background: #f58220;
+    border-radius: 20px;
+}
+
+.progress-information {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* SECCIONES */
+
+.rewards-section {
+    margin-bottom: 45px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 28px;
+    color: #203976;
+    margin: 0 0 10px;
+}
+
+.section-heading p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* CÓMO FUNCIONA */
+
+.how-it-works {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.how-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 28px;
+    text-align: center;
+}
+
+.how-icon {
+    display: grid;
+    place-items: center;
+    width: 75px;
+    height: 75px;
+    background: #eaf0fb;
+    border-radius: 50%;
+    font-size: 36px;
+    margin: 0 auto 18px;
+}
+
+.how-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.how-card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* NIVELES */
+
+.levels-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tier-card {
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.tier-icon {
+    font-size: 50px;
+    margin-bottom: 12px;
+}
+
+.tier-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.tier-card strong {
+    font-size: 13px;
+}
+
+.tier-card p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+.bronze {
+    background: #fff1e6;
+    color: #92400e;
+}
+
+.silver {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.gold {
+    background: #fef3c7;
+    color: #854d0e;
+}
+
+.diamond {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+.tier-card.active-tier {
+    border-color: #203976;
+    box-shadow: 0 0 0 3px #20397615;
+}
+
+.tier-card.active-tier::after {
+    content: "Tu nivel actual";
+    display: block;
+    width: fit-content;
+    margin: 15px auto 0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #203976;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* CATÁLOGO DE RECOMPENSAS */
+
+.rewards-catalog {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.reward-card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.reward-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #20397612;
+}
+
+.reward-card-image {
+    display: grid;
+    place-items: center;
+    min-height: 155px;
+    background: linear-gradient(
+        135deg, #eaf0fb, #dbeafe
+    );
+    font-size: 75px;
+}
+
+.reward-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 24px;
+}
+
+.reward-card-content h3 {
+    font-size: 21px;
+    color: #203976;
+    margin: 0 0 12px;
+}
+
+.reward-card-content p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.reward-cost {
+    color: #c2410c;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.reward-card .rewards-primary {
+    width: 100%;
+}
+
+.reward-availability {
+    display: block;
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.reward-availability.available {
+    color: #15803d;
+}
+
+/* HISTORIAL */
+
+.history-section {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 28px;
+}
+
+.empty-history {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.empty-history > div {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.empty-history h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.empty-history p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.history-item {
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-icon {
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    background: #fff7ed;
+    border-radius: 10px;
+    font-size: 30px;
+}
+
+.history-info h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.history-info p {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+.reward-code {
+    display: inline-block;
+    padding: 7px 10px;
+    background: #eaf0fb;
+    border: 1px dashed #203976;
+    border-radius: 5px;
+    color: #203976;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.history-cost {
+    color: #c2410c;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: right;
+}
+
+.history-status {
+    display: block;
+    font-size: 12px;
+    color: #15803d;
+    margin-top: 8px;
+}
+
+/* CONDICIONES */
+
+.rewards-terms {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 28px;
+}
+
+.rewards-terms h2 {
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.rewards-terms ul {
+    padding-left: 22px;
+    margin-bottom: 20px;
+}
+
+.rewards-terms li {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.rewards-terms a {
+    color: #203976;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* MODAL DE CANJE */
+
+.redeem-modal {
+    width: min(440px, calc(100% - 30px));
+    border: none;
+    border-radius: 18px;
+    margin: auto;
+    padding: 0;
+    box-shadow: 0 20px 60px #00000040;
+}
+
+.redeem-modal::backdrop {
+    background: #142754bb;
+}
+
+.redeem-modal-content {
+    padding: 30px;
+    text-align: center;
+    color: #203976;
+}
+
+.modal-reward-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.redeem-modal-content h2 {
+    margin-bottom: 12px;
+}
+
+.redeem-modal-content > p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.redeem-summary {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 22px 0;
+}
+
+.redeem-summary > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    font-size: 14px;
+}
+
+.modal-notice {
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.redeem-modal-content button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* NOTIFICACIONES */
+
+.reward-notification {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    max-width: calc(100% - 50px);
+    background: #203976;
+    color: white;
+    border-radius: 10px;
+    padding: 16px 24px;
+    font-size: 14px;
+    box-shadow: 0 8px 30px #00000025;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: .25s;
+}
+
+.reward-notification.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* ACCESIBILIDAD */
+
+.rewards-container button:focus-visible,
+.rewards-container a:focus-visible,
+.redeem-modal button:focus-visible {
+    outline: 3px solid #203976;
+    outline-offset: 4px;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 950px) {
+
+    .membership-grid,
+    .rewards-catalog {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .levels-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rewards-hero {
+        padding: 35px;
+    }
+
+    .hero-decoration {
+        font-size: 100px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .rewards-container {
+        padding: 0 12px;
+    }
+
+    .rewards-hero {
+        padding: 30px 22px;
+    }
+
+    .rewards-hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+
+    .membership-grid,
+    .how-it-works,
+    .rewards-catalog {
+        grid-template-columns: 1fr;
+    }
+
+    .levels-grid {
+        gap: 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .history-section {
+        padding: 18px;
+    }
+
+    .history-item {
+        grid-template-columns: 45px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .history-cost {
+        grid-column: 2;
+        text-align: left;
+    }
+
+    .history-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .redeem-modal-content {
+        padding: 22px;
+    }
+
+}
