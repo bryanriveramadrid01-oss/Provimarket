@@ -1,0 +1,555 @@
+
+/* CONFIGURACIÓN GENERAL */
+
+.confirmation-container {
+    max-width: 1250px;
+    margin: 35px auto;
+    padding: 0 20px;
+    color: #203976;
+}
+
+.confirmation-container [hidden] {
+    display: none !important;
+}
+
+/* CONFIRMACIÓN EXITOSA */
+
+.success-banner {
+    background: linear-gradient(135deg, #142754, #203976);
+    color: white;
+    padding: 45px 25px;
+    border-radius: 18px;
+    text-align: center;
+    margin: 30px 0;
+}
+
+.success-icon {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #22c55e;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 48px;
+    font-weight: 800;
+    box-shadow: 0 0 0 10px #ffffff15;
+}
+
+.success-label {
+    display: inline-block;
+    color: #86efac;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.success-banner h1 {
+    color: white;
+    font-size: 38px;
+    margin: 0 0 12px;
+}
+
+.success-banner p {
+    color: #e2e8f0;
+    line-height: 1.6;
+}
+
+.order-number {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #ffffff15;
+    border: 1px solid #ffffff30;
+    border-radius: 12px;
+    padding: 18px 30px;
+    margin: 22px 0;
+    overflow-wrap: anywhere;
+}
+
+.order-number small {
+    color: #cbd5e1;
+}
+
+.order-number strong {
+    font-size: 23px;
+    color: white;
+}
+
+.simulation-notice {
+    font-size: 12px;
+}
+
+/* DISTRIBUCIÓN */
+
+.confirmation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
+    align-items: start;
+    gap: 25px;
+}
+
+.confirmation-main,
+.confirmation-sidebar {
+    min-width: 0;
+}
+
+.confirmation-panel {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px #00000005;
+}
+
+.confirmation-panel h2 {
+    font-size: 21px;
+    color: #203976;
+    margin: 0 0 22px;
+}
+
+/* INFORMACIÓN DEL PEDIDO */
+
+.order-information {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.information-item {
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+}
+
+.information-item small {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.information-item strong {
+    color: #203976;
+    font-size: 14px;
+}
+
+.information-item .status-approved {
+    color: #15803d;
+}
+
+/* PRODUCTOS COMPRADOS */
+
+.confirmation-product {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.confirmation-product:last-child {
+    border-bottom: none;
+}
+
+.confirmation-product-image {
+    width: 65px;
+    height: 65px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    flex-shrink: 0;
+}
+
+.confirmation-product-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.confirmation-product-info h3 {
+    font-size: 15px;
+    color: #203976;
+    margin: 0 0 7px;
+    overflow-wrap: anywhere;
+}
+
+.confirmation-product-info p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 4px 0;
+}
+
+.confirmation-product-total {
+    text-align: right;
+    font-size: 17px;
+    font-weight: 700;
+    color: #203976;
+}
+
+/* RESUMEN */
+
+.confirmation-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.confirmation-row strong {
+    color: #203976;
+    white-space: nowrap;
+}
+
+.confirmation-row .green-text {
+    color: #15803d;
+}
+
+.confirmation-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 20px;
+    margin-top: 10px;
+    font-weight: 700;
+}
+
+.confirmation-total strong {
+    font-size: 28px;
+    color: #203976;
+}
+
+.savings-box {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    background: #dcfce7;
+    color: #166534;
+    padding: 16px;
+    border-radius: 9px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+/* GAMIFICACIÓN */
+
+.rewards-earned {
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border: 1px solid #fed7aa;
+    border-radius: 14px;
+    padding: 28px;
+    text-align: center;
+    color: #9a3412;
+    margin-bottom: 22px;
+}
+
+.reward-icon {
+    font-size: 52px;
+    margin-bottom: 12px;
+}
+
+.rewards-earned h2 {
+    font-size: 23px;
+    margin-bottom: 15px;
+    color: #9a3412;
+}
+
+.earned-points {
+    display: block;
+    font-size: 55px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #c2410c;
+}
+
+.rewards-earned > span {
+    display: block;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.points-divider {
+    height: 1px;
+    background: #fed7aa;
+    margin: 22px 0;
+}
+
+.rewards-earned p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+#totalPoints {
+    display: block;
+    font-size: 25px;
+    color: #9a3412;
+}
+
+.reward-button {
+    display: block;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 20px;
+    background: #f58220;
+    color: #142754;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.reward-button:hover {
+    background: #fb923c;
+}
+
+/* REDES SOCIALES */
+
+.social-panel p {
+    color: #64748b;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.social-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.social-button {
+    border: none;
+    border-radius: 8px;
+    padding: 13px 20px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .2s, opacity .2s;
+}
+
+.social-button:hover {
+    transform: translateY(-2px);
+    opacity: .9;
+}
+
+.whatsapp {
+    background: #128c4a;
+}
+
+.facebook {
+    background: #1877f2;
+}
+
+.copy-link {
+    background: #203976;
+}
+
+#shareMessage {
+    display: block;
+    color: #15803d;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.social-privacy {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* BOTONES PRINCIPALES */
+
+.confirmation-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.confirmation-primary,
+.confirmation-secondary {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.confirmation-primary {
+    background: #f58220;
+    color: #142754;
+    border: 1px solid #f58220;
+}
+
+.confirmation-primary:hover {
+    background: #fb923c;
+}
+
+.confirmation-secondary {
+    background: white;
+    color: #203976;
+    border: 1px solid #cbd5e1;
+}
+
+.confirmation-secondary:hover {
+    background: #eaf0fb;
+}
+
+/* PEDIDO NO ENCONTRADO */
+
+.empty-order {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.empty-order-icon {
+    font-size: 75px;
+    margin-bottom: 20px;
+}
+
+.empty-order h1 {
+    color: #203976;
+    margin-bottom: 15px;
+}
+
+.empty-order p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.empty-order .confirmation-primary {
+    max-width: 250px;
+    margin: auto;
+}
+
+/* ACCESIBILIDAD */
+
+.confirmation-container button:focus-visible,
+.confirmation-container a:focus-visible {
+    outline: 3px solid #203976;
+    outline-offset: 4px;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 950px) {
+
+    .confirmation-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .confirmation-container {
+        padding: 0 12px;
+    }
+
+    .success-banner {
+        padding: 30px 15px;
+    }
+
+    .success-banner h1 {
+        font-size: 28px;
+    }
+
+    .order-information {
+        grid-template-columns: 1fr;
+    }
+
+    .confirmation-panel {
+        padding: 18px;
+    }
+
+    .confirmation-product {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .confirmation-product-image {
+        width: 50px;
+        height: 50px;
+        font-size: 26px;
+    }
+
+    .social-buttons {
+        flex-direction: column;
+    }
+
+    .social-button {
+        width: 100%;
+    }
+
+}
+
+/* IMPRESIÓN DEL COMPROBANTE */
+
+@media print {
+
+    .top-bar,
+    .header,
+    .navigation,
+    .footer,
+    .checkout-progress,
+    .social-panel,
+    .confirmation-actions,
+    .reward-button {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+    }
+
+    .confirmation-container {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .confirmation-layout {
+        display: block;
+    }
+
+    .success-banner {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #ddd;
+        padding: 20px;
+    }
+
+    .success-banner h1,
+    .success-banner p,
+    .success-label,
+    .order-number strong,
+    .order-number small {
+        color: black !important;
+    }
+
+    .confirmation-panel,
+    .rewards-earned {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .confirmation-product {
+        break-inside: avoid;
+    }
+
+}
